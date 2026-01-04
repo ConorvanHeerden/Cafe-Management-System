@@ -1,0 +1,41 @@
+version: '3.8'   # optional in newer Docker, but keep if you have it
+
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    command:
+      - --lower_case_table_names=1
+      - --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: mydb
+      MYSQL_USER: myapp
+      MYSQL_PASSWORD: myapppass
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init:/docker-entrypoint-initdb.d/
+    ports:
+      - "3313:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  web:
+    build: .
+    ports:
+      - "8172:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: myapp
+      DB_PASSWORD: myapppass
+      DB_NAME: mydb
+
+volumes:
+  mysql_data:   # ← This must be at the SAME indentation level as "services:" and "version:"

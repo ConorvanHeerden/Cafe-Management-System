@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--Title & Stylization-->
+    <title>Place An Order</title>
+    <link rel="stylesheet" href="/static/order.css">
+</head>
+<body>
+    <header>
+        <!--Actual Navigation - Involves No Python-->
+        <h1>Place Your Order</h1>
+        <ul class="topnav">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/order">Customer Order</a></li>
+             <li><a href="/report">Reports</a></li>
+        </ul>
+    </header>
+    <main>
+        <!--Puts Content IN A Container:-->
+        <div class="order-container">
+            <!--Directly Linked To Backend-->
+            <form action="/order/select" method="post" class="order-form">
+                <h2>Select Items</h2>
+                <!--Displays Values Sent From Backend In Checklist Format Using A FOR Loop-->
+                <ul>
+                    {% for item in menu_items %}
+                        <input type="checkbox" 
+                            id="{{ item.ProductID }}" 
+                            name="order_items" 
+                            value="{{ item.ProductID }}" 
+                            data-price="{{ item.Price }}">
+                        <label for="{{ item.ProductID }}">
+                            ({{item.ProductID}}) - {{ item.Name }} - R{{ item.Price }}
+                        </label><br>
+                        <!--Allows User To Selected Item Quanity:-->
+                        <label for="qty-{{ item.ProductID }}">Quantity:</label>
+                        <input type="number" 
+                            id="qty-{{ item.ProductID }}" 
+                            name="quantity_{{ item.ProductID }}" 
+                            value="1" 
+                            min="1" 
+                            max="20"
+                            disabled>
+                        <br>
+                        <p></p>
+                    {% endfor %}
+                </ul>
+                <br>
+                <label for="table_number">Table Number:</label>
+                <input type="number" id="table_number" name="table_number" min="1" max="30" required>
+                <br>
+                <!--Actively Displays The Total And Is Linked To JS:-->
+                <div class="order-total">
+                    <p><strong>Total: R<span id="totalDisplay">0</span></strong></p>
+                </div>
+                <button type="submit">Place Order</button>
+            </form>
+        </div>
+    </main>
+    <!--Link Leading Back To Homepage:-->
+    <ul class="secondnav">
+        <li><a href="/home">Go Back</a></li>  
+    </ul>
+
+    <!--JS To Ensure That Quantity Cannot Be Editted Without Checking & Totalling Price-->
+    <script>
+        // Declaring & Finding Relevant Information:
+        const checkboxes = document.querySelectorAll('input[type="checkbox"][name="order_items"]');
+        const totalDisplay = document.getElementById("totalDisplay");
+        const totalField = document.getElementById("totalField");
+        const orderForm = document.querySelector(".order-form");
+
+        // Dealing With The Totalling System:
+        function updateTotal() {
+            // Defining Variable:
+            let total = 0;
+
+            // Tacking Checkboxes Into Account:
+            checkboxes.forEach(cb => {
+                const qtyInput = document.getElementById("qty-" + cb.value);
+                if (cb.checked) {
+                    const price = parseFloat(cb.dataset.price);
+                    const qty = parseInt(qtyInput.value) || 0;
+                    total += price * qty;
+                }
+            });
+ 
+            totalDisplay.textContent = total.toFixed(2);
+            totalField.value = total.toFixed(2);
+        }
+
+        // Dealing With Checkboxes
+        checkboxes.forEach(cb => {
+            // Getting Input:
+            const qtyInput = document.getElementById("qty-" + cb.value);
+
+            // Updating Disabled Value Based On Checkbox:
+            cb.addEventListener("change", () => {
+                if (cb.checked) {
+                    qtyInput.disabled = false; 
+                } else {
+                    qtyInput.disabled = true;   
+                    qtyInput.value = 1;
+                }
+                updateTotal();
+            });
+            // Updating the Total:
+            qtyInput.addEventListener("input", updateTotal);
+        });
+
+        orderForm.addEventListener("submit", (e) => {
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            if (!anyChecked) {
+                e.preventDefault();
+                alert("Please select at least one item before placing the order.");
+            }
+        });
+    </script>
+</body>
+</html>

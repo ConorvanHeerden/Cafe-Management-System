@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--Title + Stylization:-->
+    <title>Reports</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!--HTML Navigation:-->
+    <h1>Welcome to the Report!</h1>
+    <header>
+        <ul class="topnav">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/order">Customer Order</a></li>
+             <li><a href="/report">Reports</a></li>
+        </ul>
+    </header>
+    <main>
+        <!--Displays Static Link & Series Of Links Which Open Their PDF Files - Both Linked to Backend-->
+        <section class="report-info">
+            <p><a href="/report_generate">View Latest</a></p>
+            <p><a href="/view_staff">View Staff</a></p>
+            {% for file in pdf_files %}
+                <p><a href="/report/pdf/{{ file }}">{{ file }}</a></p>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

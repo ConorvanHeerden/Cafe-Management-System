@@ -1,0 +1,129 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url("Images/Cakes.jpg");
+    background-size: cover;
+    color: #4B2E2E;
+}
+
+header {
+    background-color: rgba(255, 248, 220, 0.85);
+    padding: 20px;
+    text-align: center;
+}
+.button {
+  background-color: rgba(255, 248, 220, 0.85);
+  border: none;
+  color: #4B2E2E;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}
+.topnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #8B5E3C;
+    display: flex;
+    text-align: left;
+}
+
+.topnav li {
+    display: inline;
+}
+
+.topnav li a {
+    display: inline-block;
+    color: #FFF8DC;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.topnav li a:hover {
+    background-color: #D2B48C;
+    color: #4B2E2E;
+}
+
+main {
+    padding: 20px;
+    background-color: rgba(255, 248, 220, 0.65);
+    margin: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    background-color: rgba(255, 248, 220, 0.85);
+    color: #6B4226;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.menu-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.menu-list li {
+    padding: 8px;
+    border-bottom: 1px solid #D2B48C;
+}
+
+.order-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.order-form {
+    width: 25%;
+}
+
+.order-summary {
+    width: 25%;
+    background-color: #FFF8DC;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.contact-info, .report-info {
+    text-align: center;
+}
+.secondnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #674b3f;
+    display: flex;
+    text-align: left;
+}
+
+.secondnav li {
+    display: inline;
+}
+
+.secondnav li a {
+    display: inline-block;
+    color: #FFF8DC;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.secondnav li a:hover {
+    background-color: #DEB887;
+    color: #4B2E2E;
+}

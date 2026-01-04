@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Edit Product:</title>
+        <link rel="stylesheet" href="/static/menu.css">
+    </head>
+    <header>
+        <!--Actual Navigation - Involves No Python-->
+        <h1>Our Menu</h1>
+        <ul class="topnav">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/order">Order</a></li>
+            <li><a href="/report">Reports</a></li>
+        </ul>
+    </header>
+    <body>
+        <main>
+            <!--Displaying Information Sent From Backend In Forms As Default:-->
+            <div class="menu-container">
+                <div class="menu-box">
+                    <h1>Edit Item</h1>
+                    <!--Form Processes Contain No Seperate JS-->
+                    <form method="post" action="/menu/edit/{{ item.ProductID }}">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" value="{{ item.Name }}" size="55" minlength="10" maxlength="30" required>
+                        <br><br>
+                        <label for="description">Description:</label>
+                        <input type="text" id="description" name="description" size="50" value="{{ item.Description }}" minlength="20" maxlength="100" required>
+                        <br><br>
+                        <label for="price">Price:</label>
+                        <input type="number" id="price" name="price" step="0.01" value="{{ item.Price }}" min="15" max="250" required>
+                        <br><br>
+                        <p>------------------------------------------</p>
+                        <button type="submit">Save Changes</button>
+                    </form>
+                    <p>------------------------------------------</p>
+                    <!--Delete Button Linked To Python Backend And Has JS Confirmation System:-->
+                    <form method="post" action="/menu/delete/{{ item.ProductID }}">
+                        <button type="submit" onclick="return confirm('Are you sure you want to delete it?')">Delete Item</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

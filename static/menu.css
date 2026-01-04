@@ -1,0 +1,103 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url("Images/Coffee.jpg");
+    background-size: cover;
+    color: #4B2E2E;
+}
+
+header {
+    background-color: rgba(255, 248, 220, 0.85);
+    padding: 20px;
+    text-align: center;
+}
+
+.topnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #8B5E3C;
+    display: flex;
+    text-align: left;
+}
+
+.topnav li {
+    display: inline;
+}
+
+.topnav li a {
+    display: inline-block;
+    color: #FFF8DC;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.topnav li a:hover {
+    background-color: #D2B48C;
+    color: #4B2E2E;
+}
+
+.menu-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+.menu-box {
+    background-color: rgba(255, 248, 220, 0.65);
+    padding: 20px;
+    border-radius: 10px;
+    width: 40%;
+}
+
+.menu-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.menu-box th, .menu-box td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #D2B48C;
+}
+
+footer {
+    background-color: rgba(255, 248, 220, 0.85);
+    color: #6B4226;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.secondnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #674b3f;
+    display: flex;
+    text-align: left;
+}
+
+.secondnav li {
+    display: inline;
+}
+
+.secondnav li a {
+    display: inline-block;
+    color: #FFF8DC;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.secondnav li a:hover {
+    background-color: #DEB887;
+    color: #4B2E2E;
+}

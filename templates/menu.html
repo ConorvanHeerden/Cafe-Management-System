@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!--Title + Stylesheet Reference:-->
+        <title>Menu</title>
+        <link rel="stylesheet" href="/static/menu.css">
+    </head>
+    <header>
+        <!--Actual Navigation - Involves No Python-->
+        <h1>Our Menu</h1>
+        <ul class="topnav">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/order">Order</a></li>
+            <li><a href="/report">Reports</a></li>
+        </ul>
+    </header>
+    <body>
+        <main>
+            <!--Displays Products In A Container & Box:-->
+            <div class="menu-container">
+                <div class="menu-box">
+                    <table>
+                        <!--Presented In A Flexible Format; Uses Values Sent From Backend-->
+                        <tr><th>ID</th><th>Name</th><th>Price(R):</th><th></th></tr>
+                        {% for item in menu_items %}
+                            <tr><td>({{item.ProductID}})</td><td>{{item.Name}}</td><td>{{item.Price}}</td><td><a href="/menu/edit/{{ item.ProductID }}">Edit</a></td></tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+        </main>
+        <!--Displays Other Two Options In A Different Navigation Bar:-->
+        <p>------------------------------------------</p>
+        <ul class="secondnav">
+            <!--Directly Linked To Backend:-->
+            <form action="/add" method="post">
+                <div>
+                    <li><a href="/menu/add">Add A Product</a></li>
+                </div>
+            </form>
+            <!--Independent HTML Link:-->
+            <li><a href="/home">Go Back</a></li>
+        </ul>
+        <p>------------------------------------------</p>
+    </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <!--Actual Navigation - Involves No Python-->
+        <title>Add Item:</title>
+        <link rel="stylesheet" href="/static/menu.css">
+    </head>
+    <header>
+        <!--Actual Navigation - Involves No Python-->
+        <h1>Our Menu</h1>
+        <ul class="topnav">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/order">Order</a></li>
+            <li><a href="/report">Reports</a></li>
+        </ul>
+    </header>
+    <body>
+        <main>
+            <!--Putting The Form Inside A Stylized Contianer + Box:-->
+            <div class="menu-container">
+                <div class="menu-box">
+                    <h1>Add New Item</h1>
+                        <!--No Foreign Code Involved IN Actual Form-->
+                        <form method="post" action="/menu/add">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" minlength="10" maxlength="30" required>
+                            <br><br>
+                            <label for="description">Description</label>
+                            <input type="text" id="description" name="description" minlength="20" maxlength="100" required>
+                            <br><br>
+                            <label for="price">Price</label>
+                            <input type="number" id="price" name="price" step="0.01" min="15" max="250" required>
+                            <br><br>
+                            <p>------------------------------------------</p>
+                            <button type="submit">Add Item</button>
+                        </form>
+                    <p>------------------------------------------</p>
+                    <!--Quick HTML Link For Convinience:-->
+                    <a href="/menu"><button>Go Back</button></a>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

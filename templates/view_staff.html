@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--Title + Stylization:-->
+    <title>Current Staff</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!--HTML Navigation:-->
+    <h1>View All Our Staff:</h1>
+    <header>
+        <ul class="topnav">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/order">Customer Order</a></li>
+             <li><a href="/report">Reports</a></li>
+        </ul>
+    </header>
+    <main>
+        <!--Displays Static Link & Series Of Links Which Open Their PDF Files - Both Linked to Backend-->
+        <div class="menu-container">
+            <div class="menu-box">
+                <ul>
+                    <!--Presented In A Flexible Format; Uses Values Sent From Backend-->
+                    <p>Current Staff:</p>
+                    {% for person in staff_members %}
+                        <li>{{person.StaffID}} - {{person.FullName}} - {{person.Username}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

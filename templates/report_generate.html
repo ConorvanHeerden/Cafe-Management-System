@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!--Title + Stylization-->
+        <title>Generated Report:</title>
+        <link rel="stylesheet" href="/static/menu.css">
+    </head>
+    <header>
+        <!--Normal HTML Navigation: -->
+        <h1>Our Menu</h1>
+        <ul class="topnav">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/order">Order</a></li>
+            <li><a href="/report">Reports</a></li>
+        </ul>
+    </header>
+    <body>
+        <main>
+            <!--Putting Content In A Container:-->
+            <div class="menu-container">
+                <div class="menu-box">
+                    <!--Report Uses Values Sent From Backend And Uses For Loops To Display Them:-->
+                    <h2>Generated Report:</h2>
+                    <p>There are currently these products in the menu:</p>
+                    <ul>
+                        {% for item in menu_items %}
+                            <li>({{item.ProductID}}) - {{ item.Name }} - R{{ item.Price }}</li>
+                        {% endfor %}
+                    </ul>
+                    <p>
+                        There have been exactly {{total_orders}} Orders in the past 7 days,<br>
+                        which has earned a total of R{{complete_price}}.
+                    </p>
+                    <p>List of Orders:</p>
+                    <ul>
+                        {% for order in all_orders %}
+                            <li>({{order.OrderID}}) - {{ order.Time }} - R{{ order.TotalPrice }}  Placed By Staff {{order.Staff_StaffID}} For Table {{order.TableNumber}}</li>
+                            <p></p>
+                        {% endfor %}
+                    </ul>
+                    {% for bridgev in all_order_items %}
+                        <p>
+                            For Order No. {{bridgev.Orders_OrderID}}, Product No. {{ bridgev.Menu_ProductID}} was ordered exactly 
+                            {{bridgev.Quantity}} times in that single instance.<br>
+                        </p>
+                        <p></p>
+                    {% endfor %}
+                    <!--Button Directly Linked To Backend:-->
+                    <p>------------------------------------------</p>
+                    <form action="/report_generate/compile" method="post"><button>Export As PDF</button></form>
+                    <p>------------------------------------------</p>
+                    <!--Independent HTML Link-->
+                    <a href="/home"><button>Go Back</button></a>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

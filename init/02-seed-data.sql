@@ -1,0 +1,2 @@
+INSERT INTO `Staff` (`StaffID`, `FullName`, `Role`, `Username`, `Password`, `FailedAttempts`) VALUES ('1', 'John Harris', 'Chef', 'Johnwait', '$2b$12$KL5VvXsZ4E/Q2VHu.h2aGuBtqI4cN2A01lpw/aXQDSHc1YN5DvZya', '0');
+INSERT INTO `Staff` (`StaffID`, `FullName`, `Role`, `Username`, `Password`, `FailedAttempts`) VALUES ('2', 'Kamala Dever', 'Waiter', 'Kamwait', '$2b$12$0K99NqyVl5o.FxVA2TWnZuSE5/1.Ey6EWka0H8Qgtw7LHsWGiImeG', '0');
