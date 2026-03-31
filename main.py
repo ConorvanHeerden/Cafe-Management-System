@@ -242,6 +242,10 @@ def update_item(
     price: float = Form(...),
     db: Session = Depends(get_db),
 ):
+    ### User Validation ChecK:
+    if "user" not in request.session:
+        return RedirectResponse(url="/", status_code=303)
+    
     ### Selecting The Product:
     item = db.execute(
         select(Menu).where(Menu.ProductID == product_id)
@@ -273,6 +277,10 @@ def delete_item(
     request: Request,
     db: Session = Depends(get_db),
 ):
+    ### User Validation ChecK:
+    if "user" not in request.session:
+        return RedirectResponse(url="/", status_code=303)
+    
     ### Selecting Product
     item = db.execute(select(Menu).where(Menu.ProductID == product_id)).scalar_one_or_none()
 
@@ -328,6 +336,10 @@ def add_item(
     price: float = Form(...),
     db: Session = Depends(get_db),
 ):
+    ### User Validation ChecK:
+    if "user" not in request.session:
+        return RedirectResponse(url="/", status_code=303)
+    
     ### Implementing New Variables Into DB: 
     new_item = Menu(Name=name,Description=description,Price=price)
     db.add(new_item)
@@ -360,6 +372,10 @@ async def process_order(
         order_items: List[int] = Form(...),
         db: Session = Depends(get_db)
     ):
+    ### User Validation ChecK:
+    if "user" not in request.session:
+        return RedirectResponse(url="/", status_code=303)
+    
     ### Section To Handle Multiple Items:
     form = await request.form()
     table_number = form.get("table_number")
@@ -435,6 +451,10 @@ def generate(request: Request, db: Session = Depends(get_db)):
 ## Creating A PDF Report:
 @app.post("/report_generate/compile", response_class=HTMLResponse)
 def generate_new(request: Request, db: Session = Depends(get_db)):
+    ### User Validation ChecK:
+    if "user" not in request.session:
+        return RedirectResponse(url="/", status_code=303)
+    
     ### Declraing Variables:
     total_orders = 0
     complete_price = 0

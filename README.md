@@ -218,7 +218,37 @@ Open the hashgen.py file if password errors occur or to add more encrypted passw
 
 After testing, the system has been proven to be reasonably secure. Input validation prevents basic SQL attacks from being successful and the source code does not contain sensitive information. It is possible to partially see employee data on the View Staff page, but passwords are not shown. The login feature reliable prevents any unauthenticated access.
 
-See NOTES for discovered vulnerabilities and other issues.
+See ISSUES for discovered vulnerabilities and other issues.
+
+
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+##### **# ISSUES:**
+
+
+
+
+
+1. **POST Request**
+
+In all GET sections, an IF statement is used to redirect users without a token to prevent unauthenticated access. But this check was neglected for POST requests, allowing the use of this three-line script to inject data without logging in:
+
+
+
+*s = requests.Session()*
+
+*pyPay = {"name ":"breach","description":"break",”price”:10}*
+
+*out = s.post("http://127.0.0.1:8000/menu",data=pyPay)*
+
+
+
+The program did not check for misalignments; invalid data was accepted due to the HTML checks being bypassed. While account security was not affected by this issue, for an actual café this would result in major operation disruptions.
+
+
+
+The vulnerability was fixed by implementing the IF check at the start of each POST section, ensuring that users must get the token by logging in before they can send data. However, the program needs updating to take erroneous data into account outside of HTML checks.
 
 
 
@@ -234,7 +264,7 @@ The system should not be used in its current state for an actual establishment. 
 
    in theft of employees' personal details and general disruption to operations.
 
-2\. The website does not currently support HTTPS, making it vulnerable to ***MITM attacks***.
+2\. The website does not currently support HTTPS, making it vulnerable to ***MITM attacks*** and ***XSS***.
 
 3\. There is an noticeable ***absence of privilege levels***; there is currently no difference between a cook, a waiter, or a manager in the
 
